@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="splash-duration" content="8s">
+  <title>Splash Screen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .splash-backdrop {
+      background: linear-gradient(180deg, #dde4b8 0%, #d3dda5 50%, #bdcc83 100%);
+    }
+    .splash-edge-blend {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="m-0 p-0 overflow-x-hidden">
+  <main id="splash-screen" class="splash-backdrop relative min-h-screen w-full overflow-hidden flex items-center justify-center" data-splash-duration="8000" data-splash-state="active" aria-label="greenO Splash Screen">
+    <!-- Ambient background extension matching the original sage-green palette and leaf tones -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGrqV2ZYX3N5-LZ85npUT-KOAbjDzyx-eI-grQETKGjhKs28zgx82dJ7Qo1ycYP5_4tiXZDWUeO2BLJ1LviW3clJ47FLgVNRPltkjzYyDANZ7etYuOtukttCVG5a80CvsTzQcyz7-KdwsqcoR8d2S9Yiuk1w_z7hjChFlS5YBPNWzkz8vR_Tsnr4mYTZsbEqlgbKW_pv1ClHfDTLggsXSlsiXfnP120gQej_KglR_BRBsDv7Hg72J1n88" alt aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover blur-3xl opacity-100 select-none" data-stitch-original-src="2c0a7dcc3c813f46===../../uploads/greeno-splash-screen-766f11.gif">
+
+    <!-- Original splash screen graphic/animation preserved at native proportions without stretching or distortion -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGrqV2ZYX3N5-LZ85npUT-KOAbjDzyx-eI-grQETKGjhKs28zgx82dJ7Qo1ycYP5_4tiXZDWUeO2BLJ1LviW3clJ47FLgVNRPltkjzYyDANZ7etYuOtukttCVG5a80CvsTzQcyz7-KdwsqcoR8d2S9Yiuk1w_z7hjChFlS5YBPNWzkz8vR_Tsnr4mYTZsbEqlgbKW_pv1ClHfDTLggsXSlsiXfnP120gQej_KglR_BRBsDv7Hg72J1n88" alt="greenO Splash Screen" class="splash-edge-blend relative z-10 block w-full h-auto select-none" data-stitch-original-src="2c0a7dcc3c813f46===../../uploads/greeno-splash-screen-766f11.gif">
+  </main>
+
+  <script>
+    (function () {
+      var SPLASH_DURATION_MS = 8000;
+      var root = document.getElementById('splash-screen');
+      if (!root) return;
+
+      window.setTimeout(function () {
+        root.setAttribute('data-splash-state', 'complete');
+        root.dispatchEvent(
+          new CustomEvent('splash:complete', {
+            bubbles: true,
+            detail: { durationMs: SPLASH_DURATION_MS }
+          })
+        );
+      }, SPLASH_DURATION_MS);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .landing-backdrop {
+      background: linear-gradient(180deg, #dce195 0%, #c8d284 35%, #7c903f 75%, #667b34 100%);
+    }
+    .landing-edge-blend {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 3%, black 97%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 3%, black 97%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="m-0 p-0 overflow-x-hidden">
+  <main id="landing-page" class="landing-backdrop relative min-h-screen w-full overflow-hidden flex items-center justify-center" data-shopping-started="false" aria-label="greenO Landing Page">
+    <!-- Seamless ambient background extension for taller portrait viewports -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKZ5HGMMETUrHI-bqZZj0ZLNrtdLtlyJlBlczDiKAqz6k7HYnPTclP5vzcpuEJVlTSwxlTsFEu0VfPsqqe4WCo9W5Rzyvt508CLl69CxlLb8UqQl7-rGy90HE4ZEfUDzFzh2nRvc3d6eJLN3rhpVF6f-WTH3FZaUGCe5Xj-C5ezLdDK5FzLQ3YVeUzR_kTrjEBBATcrBGTXW5ACihJMnmG94xwjfH1P05_UHRv8MsvQTO3PmfoaGJJyGw" alt aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-95 select-none" data-stitch-original-src="7b5f1b8c28a46940===../../uploads/greeno-landing-page-24462f.png">
+
+    <!-- Exact 9:16 original landing page visual with aligned interactive hit target -->
+    <div class="relative z-10 w-full aspect-[941/1672]">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKZ5HGMMETUrHI-bqZZj0ZLNrtdLtlyJlBlczDiKAqz6k7HYnPTclP5vzcpuEJVlTSwxlTsFEu0VfPsqqe4WCo9W5Rzyvt508CLl69CxlLb8UqQl7-rGy90HE4ZEfUDzFzh2nRvc3d6eJLN3rhpVF6f-WTH3FZaUGCe5Xj-C5ezLdDK5FzLQ3YVeUzR_kTrjEBBATcrBGTXW5ACihJMnmG94xwjfH1P05_UHRv8MsvQTO3PmfoaGJJyGw" alt="greenO - Freshness for every need" class="landing-edge-blend block h-full w-full select-none" data-stitch-original-src="7b5f1b8c28a46940===../../uploads/greeno-landing-page-24462f.png">
+      <button id="start-shopping-btn" type="button" aria-label="Start Shopping" class="absolute rounded-full cursor-pointer bg-transparent border-0 p-0 transition-transform duration-150 hover:bg-white/10 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-100" style="left: 23.91%; top: 87.32%; width: 52.07%; height: 6.46%;"></button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.getElementById('landing-page');
+      var btn = document.getElementById('start-shopping-btn');
+      if (!root || !btn) return;
+
+      btn.addEventListener('click', function () {
+        root.setAttribute('data-shopping-started', 'true');
+        root.dispatchEvent(
+          new CustomEvent('greeno:start-shopping', {
+            bubbles: true
+          })
+        );
+      });
+    })();
+  </script>
+
+
+</body></html>
